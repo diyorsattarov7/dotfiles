@@ -2,9 +2,17 @@
 local cmp_nvim_lsp = require("cmp_nvim_lsp")
 local capabilities = cmp_nvim_lsp.default_capabilities()
 
+local is_macos = vim.fn.has("mac") == 1
+
+local servers = { "ts_ls", "cssls", "somesass_ls", "lua_ls" }
+
+if is_macos then
+	table.insert(servers, "clangd")
+end
+
 require("mason").setup()
 require("mason-lspconfig").setup({
-	ensure_installed = { "clangd", "ts_ls", "cssls", "somesass_ls", "lua_ls" },
+	ensure_installed = servers,
 })
 
 vim.lsp.config("*", { capabilities = capabilities })
@@ -63,7 +71,7 @@ vim.lsp.config.ts_ls = {
 }
 
 vim.lsp.config.clangd = {
-	cmd = { "clangd" },
+	cmd = { is_macos and "clangd" or "/usr/bin/clangd" },
 	filetypes = { "c", "cpp" },
 	on_attach = function(client, bufnr)
 		if client.server_capabilities.documentFormattingProvider then
@@ -88,7 +96,11 @@ vim.lsp.config.sourcekit = {
 	filetypes = { "swift", "m", "mm" },
 }
 
-vim.lsp.enable({ "ts_ls", "clangd", "sourcekit", "cssls", "somesass_ls", "lua_ls" })
+vim.lsp.enable({ "ts_ls", "clangd", "cssls", "somesass_ls", "lua_ls" })
+
+if is_macos then
+	vim.lsp.enable("sourcekit")
+end
 
 vim.diagnostic.config({
 	virtual_text = {
