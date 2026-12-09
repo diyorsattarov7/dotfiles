@@ -44,6 +44,8 @@ local function apply_highlights()
 	highlight("Exception", colors.orange)
 	highlight("StorageClass", colors.orange)
 	highlight("Structure", colors.orange)
+	highlight("cType", colors.orange)
+	highlight("cppOperator", colors.orange)
 
 	for _, group in ipairs({
 		"@keyword",
