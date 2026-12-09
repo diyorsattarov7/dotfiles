@@ -13,3 +13,5 @@
 !/.plists/**
 !/.docs/
 !/.docs/**
+!/.bin/
+!/.bin/**
