@@ -1,0 +1,9 @@
+#!/bin/sh
+
+if [ -n "$TMUX" ]; then
+    tmux load-buffer -w -
+else
+    printf '\033]52;c;'
+    base64 -w 0
+    printf '\a'
+fi

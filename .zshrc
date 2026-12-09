@@ -35,9 +35,10 @@ if command -v neofetch >/dev/null 2>&1; then
     neofetch
 fi
 
-# Docker CLI completions
 if [[ -d "$HOME/.docker/completions" ]]; then
     fpath=("$HOME/.docker/completions" $fpath)
 fi
 autoload -Uz compinit
 (( ${+_comps[docker]} )) || compinit
+
+export PATH="$PATH:$HOME/dotfiles/.bin"
