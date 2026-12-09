@@ -45,6 +45,7 @@ local function apply_highlights()
 	highlight("StorageClass", colors.orange)
 	highlight("Structure", colors.orange)
 	highlight("cType", colors.orange)
+	highlight("cppType", colors.orange)
 	highlight("cppOperator", colors.orange)
 
 	for _, group in ipairs({
@@ -169,6 +170,7 @@ local function apply_highlights()
 	highlight("Constant", colors.foreground)
 	highlight("@constant", colors.foreground)
 	highlight("@constant.builtin", colors.blue)
+	highlight("cppConstant", colors.blue)
 
 	-- Preprocessor
 	highlight("PreProc", colors.orange)
