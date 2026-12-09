@@ -18,11 +18,11 @@ local function is_in_tmux()
 end
 
 local function is_dark_mode()
-    if vim.fn.has("mac") == 1 then
-        return vim.fn.system("defaults read -g AppleInterfaceStyle 2>/dev/null"):match("Dark") ~= nil
-    end
+	if vim.fn.has("mac") == 1 then
+		return vim.fn.system("defaults read -g AppleInterfaceStyle 2>/dev/null"):match("Dark") ~= nil
+	end
 
-    return true
+	return true
 end
 
 local function highlight(group, color)
@@ -86,6 +86,7 @@ local function apply_highlights()
 
 	-- Standard-library types
 	highlight("@lsp.typemod.type.defaultLibrary.cpp", colors.blue)
+	highlight("@lsp.typemod.class.defaultLibrary.cpp", colors.blue)
 
 	-- Type declarations and definitions
 	for _, type_name in ipairs({
