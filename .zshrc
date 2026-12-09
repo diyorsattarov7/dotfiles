@@ -9,12 +9,18 @@ setopt PROMPT_SUBST
 PROMPT='%F{#F0883E}%n%f at %F{#D2A8FF}%m%f in %F{#79C0FF}%~%f${vcs_info_msg_0_}
 %(?.%F{#F0883E}>%f.%F{#FF7B72}>%f) '
 
-alias ls='ls -G'
+if [[ "$(uname -s)" == "Darwin" ]]; then
+    alias ls='ls -G'
+else
+    alias ls='ls --color=auto'
+fi
 alias ll='ls -la'
 
 export GPG_TTY=$(tty)
-export CPATH="$(brew --prefix)/include:$CPATH"
-export LIBRARY_PATH="$(brew --prefix)/lib:$LIBRARY_PATH"
+if command -v brew >/dev/null 2>&1; then
+    export CPATH="$(brew --prefix)/include${CPATH:+:$CPATH}"
+    export LIBRARY_PATH="$(brew --prefix)/lib${LIBRARY_PATH:+:$LIBRARY_PATH}"
+fi
 
 bindkey -v
 
@@ -25,9 +31,13 @@ zle -N zle-line-init
 bindkey '^?' backward-delete-char
 export KEYTIMEOUT=1
 
-neofetch
+if command -v neofetch >/dev/null 2>&1; then
+    neofetch
+fi
 
 # Docker CLI completions
-fpath=("$HOME/.docker/completions" $fpath)
+if [[ -d "$HOME/.docker/completions" ]]; then
+    fpath=("$HOME/.docker/completions" $fpath)
+fi
 autoload -Uz compinit
 (( ${+_comps[docker]} )) || compinit
