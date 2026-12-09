@@ -18,7 +18,11 @@ local function is_in_tmux()
 end
 
 local function is_dark_mode()
-	return vim.fn.system("defaults read -g AppleInterfaceStyle 2>/dev/null") ~= ""
+    if vim.fn.has("mac") == 1 then
+        return vim.fn.system("defaults read -g AppleInterfaceStyle 2>/dev/null"):match("Dark") ~= nil
+    end
+
+    return true
 end
 
 local function highlight(group, color)
