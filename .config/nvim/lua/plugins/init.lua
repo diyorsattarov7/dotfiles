@@ -11,7 +11,12 @@ return {
     "nvim-lualine/lualine.nvim",
     "nvim-telescope/telescope.nvim",
 
-    "nvim-treesitter/nvim-treesitter",
+    {
+        "nvim-treesitter/nvim-treesitter",
+        branch = "main",
+        lazy = false,
+        build = ":TSUpdate",
+    },
 
     "mason-org/mason.nvim",
     "neovim/nvim-lspconfig",
