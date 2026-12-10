@@ -18,7 +18,6 @@ alias ll='ls -la'
 
 export GPG_TTY=$(tty)
 if command -v brew >/dev/null 2>&1; then
-    export CPATH="$(brew --prefix)/include${CPATH:+:$CPATH}"
     export LIBRARY_PATH="$(brew --prefix)/lib${LIBRARY_PATH:+:$LIBRARY_PATH}"
 fi
 
