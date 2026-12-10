@@ -1,6 +1,6 @@
 -- core/theme.lua
 local selected_theme = "github"
-local dark_background = "#0E1116"
+local dark_background = "#101419"
 
 local colors = {
 	foreground = "#C9D1D9",
