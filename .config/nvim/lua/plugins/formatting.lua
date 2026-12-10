@@ -12,6 +12,11 @@ return {
 				html = { "prettier" },
 				json = { "prettier" },
 			},
+			formatters = {
+				prettier = {
+					prepend_args = { "--ignore-path", "/dev/null" },
+				},
+			},
 			format_on_save = {
 				timeout_ms = 2000,
 				lsp_format = "fallback",
