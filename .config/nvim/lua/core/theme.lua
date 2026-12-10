@@ -177,6 +177,7 @@ local function apply_highlights()
 	highlight("Include", colors.orange)
 	highlight("Define", colors.orange)
 	highlight("Macro", colors.blue)
+	highlight("cDefine", colors.orange)
 
 	highlight("@keyword.directive", colors.orange)
 	highlight("@keyword.directive.define", colors.orange)
@@ -202,6 +203,50 @@ local function apply_highlights()
 	highlight("GithubCppCall", colors.blue)
 	highlight("GithubCppNamespace", colors.blue)
 	highlight("GithubCppNamespaceDefinition", colors.purple)
+	highlight("GithubCppHeaderGuard", colors.blue)
+end
+
+local function apply_header_guard(buffer)
+	local lines = vim.api.nvim_buf_get_lines(buffer, 0, -1, false)
+	local guard_name = nil
+	local guard_row = nil
+
+	for row, line in ipairs(lines) do
+		local name = line:match("^%s*#%s*ifndef%s+([%a_][%w_]*)")
+
+		if name then
+			guard_name = name
+			guard_row = row
+			break
+		end
+	end
+
+	if not guard_name then
+		return
+	end
+
+	for row = guard_row + 1, #lines do
+		local line = lines[row]
+		local name = line:match("^%s*#%s*define%s+([%a_][%w_]*)")
+
+		if name == guard_name then
+			for _, target_row in ipairs({ guard_row, row }) do
+				local start_col, end_col = lines[target_row]:find(guard_name, 1, true)
+
+				vim.api.nvim_buf_set_extmark(buffer, context_namespace, target_row - 1, start_col - 1, {
+					end_col = end_col,
+					hl_group = "GithubCppHeaderGuard",
+					priority = 200,
+				})
+			end
+
+			return
+		end
+
+		if line:match("^%s*#%s*endif") then
+			return
+		end
+	end
 end
 
 local function apply_cpp_context(buffer)
@@ -219,8 +264,9 @@ local function apply_cpp_context(buffer)
 		return
 	end
 
-	local parser_ok, parser = pcall(vim.treesitter.get_parser, buffer, "cpp")
+	apply_header_guard(buffer)
 
+	local parser_ok, parser = pcall(vim.treesitter.get_parser, buffer, "cpp")
 	if not parser_ok then
 		return
 	end
